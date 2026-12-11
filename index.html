@@ -49,8 +49,10 @@ h1{font-weight:800}
 </header>
 
 <style>
-main{padding:28px 0 56px}
-.lead{max-width:65ch;color:var(--muted);margin:8px 0 22px}
+main.wrap{padding:28px 20px 56px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:30px 24px;text-align:center;margin-bottom:22px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25}
+.lead{max-width:65ch;color:var(--muted);margin:12px auto 0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .stat b{display:block;font:700 1.9rem var(--display);font-variant-numeric:tabular-nums}
@@ -125,6 +127,7 @@ function monthsAgo(d){var u=D.updated.split('-'),p=d.split('-');return (u[0]-p[0
 function isNew(d){return monthsAgo(d)<=12;}
 function catName(id){var c=D.categories.filter(function(c){return c.id===id;})[0];return c?c.name:id;}
 function ext(url,label){return el('a',{href:url,target:'_blank',rel:'noopener',text:label||'Open source'});}
+function hero(t,l){return el('div',{class:'hero'},[el('h1',{text:t}),el('p',{class:'lead',text:l})]);}
 function sec(title,sub){return el('div',{class:'sec'},[el('h2',{text:title}),sub?el('span',{text:sub}):null]);}
 
 function gCard(g){
@@ -158,8 +161,7 @@ function updates(){
   var items=fresh.map(function(g){return {d:g.date,t:g.title,s:g.org+' · '+catName(g.cat),id:g.id,tab:'guidelines',cat:g.cat};})
     .concat(D.pharm.filter(function(p){return isNew(p.date);}).map(function(p){return {d:p.date,t:p.name,s:(p.kind==='safety'?'Safety change':'FDA approval')+' · '+p.cls,id:p.id,tab:'pharmacology'};}))
     .sort(function(a,b){return a.d<b.d?1:-1;});
-  view.append(el('h1',{text:'What changed in primary care'}),
-    el('p',{class:'lead',text:'Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source. Checked weekly.'}),
+  view.append(hero('What changed in primary care','Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source. Checked weekly.'),
     el('div',{class:'stats'},[
       el('div',{class:'stat'},[el('b',{text:String(D.guidelines.length)}),el('span',{text:'guidelines tracked'})]),
       el('div',{class:'stat'},[el('b',{text:String(fresh.length)}),el('span',{text:'new or amended in 12 months'})]),
@@ -174,25 +176,25 @@ function updates(){
 }
 function guidelines(){
   var list=D.guidelines.filter(function(g){return state.cat==='all'||(state.cat==='new'?isNew(g.date):g.cat===state.cat);}).sort(function(a,b){return a.date<b.date?1:-1;});
-  view.append(el('h1',{text:'Guidelines'}),el('p',{class:'lead',text:'Pick an area. Each card gives the issuing body, the date, the points that change practice and the source. Tick Reviewed to track your reading.'}),
+  view.append(hero('Guidelines','Pick an area. Each card gives the issuing body, the date, the points that change practice and the source. Tick Reviewed to track your reading.'),
     chips([{id:'all',name:'All'},{id:'new',name:'New in 12 months'}].concat(D.categories),state.cat,function(id){state.cat=id;render();}),
     list.length?el('div',{class:'grid'},list.map(gCard)):el('p',{class:'empty',text:'Nothing in this area yet.'}),note());
 }
 function pharmacology(){
   var list=D.pharm.filter(function(p){return state.pharm==='all'||p.kind===state.pharm;}).sort(function(a,b){return a.date<b.date?1:-1;});
-  view.append(el('h1',{text:'Pharmacology updates'}),el('p',{class:'lead',text:'New approvals, new indications and safety label changes that matter in primary care. Check the current label before prescribing.'}),
+  view.append(hero('Pharmacology updates','New approvals, new indications and safety label changes that matter in primary care. Check the current label before prescribing.'),
     chips([{id:'all',name:'All'},{id:'approval',name:'Approvals'},{id:'safety',name:'Safety and labels'}],state.pharm,function(id){state.pharm=id;render();}),
     el('div',{class:'grid'},list.map(pCard)),sec('Where to check drug news'),rows(D.pharmSources),note());
 }
 function procedures(){
   var groups=[];D.procedures.forEach(function(p){if(groups.indexOf(p.group)<0)groups.push(p.group);});
-  view.append(el('h1',{text:'Office procedures'}),el('p',{class:'lead',text:'Practice pearls and recent changes for common office procedures. Train and get checked off under your state scope of practice before performing any of them.'}));
+  view.append(hero('Office procedures','Practice pearls and recent changes for common office procedures. Train and get checked off under your state scope of practice before performing any of them.'));
   groups.forEach(function(g){view.append(sec(g),el('div',{class:'grid'},D.procedures.filter(function(p){return p.group===g;}).map(prCard)));});
   view.append(sec('Technique references and training'),rows(D.procedureSources),note());
 }
 function findRef(id){return D.guidelines.concat(D.pharm).filter(function(x){return x.id===id;})[0];}
 function learn(){
-  view.append(el('h1',{text:'Learn'}),el('p',{class:'lead',text:'Test yourself on this year’s changes. Every question comes from an item on this site, so you can open the source right after you answer.'}),
+  view.append(hero('Learn','Test yourself on this year’s changes. Every question comes from an item on this site, so you can open the source right after you answer.'),
     chips([{id:'quiz',name:'Quiz'},{id:'cards',name:'Flashcards'}],state.mode,function(id){state.mode=id;render();}));
   var Q=D.quiz;
   if(state.mode==='quiz'){
@@ -215,14 +217,14 @@ function learn(){
       return el('button',{class:'tile',type:'button',onclick:function(){state.cat=c.id;location.hash='guidelines';}},[el('b',{text:c.name}),el('small',{text:done+' of '+all.length+' reviewed'}),el('div',{class:'bar'},[el('i',{style:'width:'+(all.length?Math.round(done/all.length*100):0)+'%'})])]);})),note());
 }
 function sources(){
-  view.append(el('h1',{text:'Guideline sources'}),el('p',{class:'lead',text:'The official pages for each issuing body. Bookmark the ones you use most.'}),rows(D.sources),note());
+  view.append(hero('Guideline sources','The official pages for each issuing body. Bookmark the ones you use most.'),rows(D.sources),note());
 }
 function search(q){
   var t=q.toLowerCase(),hit=function(s){return s.toLowerCase().indexOf(t)>=0;};
   var g=D.guidelines.filter(function(x){return hit(x.title+' '+x.org+' '+x.points.join(' ')+' '+catName(x.cat));}),
       p=D.pharm.filter(function(x){return hit(x.name+' '+x.cls+' '+x.text);}),
       r=D.procedures.filter(function(x){return hit(x.name+' '+x.group+' '+x.pearls.join(' '));});
-  view.append(el('h1',{text:'Results for “'+q+'”'}),el('p',{class:'lead',text:(g.length+p.length+r.length)+' matches. Clear the search box to go back.'}));
+  view.append(hero('Results for “'+q+'”',(g.length+p.length+r.length)+' matches. Clear the search box to go back.'));
   if(g.length)view.append(sec('Guidelines'),el('div',{class:'grid'},g.map(gCard)));
   if(p.length)view.append(sec('Pharmacology'),el('div',{class:'grid'},p.map(pCard)));
   if(r.length)view.append(sec('Procedures'),el('div',{class:'grid'},r.map(prCard)));
