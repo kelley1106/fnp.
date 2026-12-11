@@ -161,7 +161,7 @@ function updates(){
   var items=fresh.map(function(g){return {d:g.date,t:g.title,s:g.org+' · '+catName(g.cat),id:g.id,tab:'guidelines',cat:g.cat};})
     .concat(D.pharm.filter(function(p){return isNew(p.date);}).map(function(p){return {d:p.date,t:p.name,s:(p.kind==='safety'?'Safety change':'FDA approval')+' · '+p.cls,id:p.id,tab:'pharmacology'};}))
     .sort(function(a,b){return a.d<b.d?1:-1;});
-  view.append(hero('What changed in primary care','Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source. Checked weekly.'),
+  view.append(hero('What changed in primary care','Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source.'),
     el('div',{class:'stats'},[
       el('div',{class:'stat'},[el('b',{text:String(D.guidelines.length)}),el('span',{text:'guidelines tracked'})]),
       el('div',{class:'stat'},[el('b',{text:String(fresh.length)}),el('span',{text:'new or amended in 12 months'})]),
