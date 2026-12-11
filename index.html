@@ -53,7 +53,7 @@ main.wrap{padding:28px 20px 56px}
 .hero{padding:22px 24px 8px;text-align:center;margin-bottom:22px}
 .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15}
 .lead{max-width:65ch;color:var(--muted);margin:12px auto 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 28px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .stat b{display:block;font:700 1.9rem var(--display);font-variant-numeric:tabular-nums}
 .stat span{color:var(--muted);font-size:.9rem}
@@ -162,6 +162,9 @@ function updates(){
     .concat(D.pharm.filter(function(p){return isNew(p.date);}).map(function(p){return {d:p.date,t:p.name,s:(p.kind==='safety'?'Safety change':'FDA approval')+' · '+p.cls,id:p.id,tab:'pharmacology'};}))
     .sort(function(a,b){return a.d<b.d?1:-1;});
   view.append(hero('What changed in primary care','Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source.'),
+    sec('Browse by area'),
+    el('div',{class:'tiles'},D.categories.map(function(c){var all=D.guidelines.filter(function(g){return g.cat===c.id;}),done=all.filter(function(g){return reviewed.indexOf(g.id)>=0;}).length;
+      return el('button',{class:'tile',type:'button',onclick:function(){state.cat=c.id;location.hash='guidelines';}},[el('b',{text:c.name}),el('small',{text:all.length+' guidelines · '+done+' reviewed'}),el('div',{class:'bar'},[el('i',{style:'width:'+(all.length?Math.round(done/all.length*100):0)+'%'})])]);})),
     el('div',{class:'stats'},[
       el('div',{class:'stat'},[el('b',{text:String(D.guidelines.length)}),el('span',{text:'guidelines tracked'})]),
       el('div',{class:'stat'},[el('b',{text:String(fresh.length)}),el('span',{text:'new or amended in 12 months'})]),
@@ -169,9 +172,6 @@ function updates(){
       el('div',{class:'stat'},[el('b',{text:String(reviewed.length)}),el('span',{text:'items you have reviewed'})])]),
     sec('Latest updates','Newest first'),
     el('ul',{class:'feed'},items.slice(0,24).map(function(i){return el('li',null,[el('span',{class:'mono when',text:fmt(i.d)}),el('div',null,[el('a',{href:'#'+i.tab,text:i.t,onclick:function(){if(i.cat)state.cat=i.cat;jump=i.id;}}),el('small',{text:i.s})])]);})),
-    sec('Browse by area'),
-    el('div',{class:'tiles'},D.categories.map(function(c){var all=D.guidelines.filter(function(g){return g.cat===c.id;}),done=all.filter(function(g){return reviewed.indexOf(g.id)>=0;}).length;
-      return el('button',{class:'tile',type:'button',onclick:function(){state.cat=c.id;location.hash='guidelines';}},[el('b',{text:c.name}),el('small',{text:all.length+' guidelines · '+done+' reviewed'}),el('div',{class:'bar'},[el('i',{style:'width:'+(all.length?Math.round(done/all.length*100):0)+'%'})])]);})),
     note());
 }
 function guidelines(){
