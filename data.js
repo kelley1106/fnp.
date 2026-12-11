@@ -54,6 +54,35 @@ window.FNP = {
         "Calls for interdisciplinary care with a named coordination point person."
       ],
       url: "https://professional.heart.org/en/science-news/2026-guideline-for-the-prevention-detection-evaluation-and-management-of-ckm-syndrome/top-things-to-know" },
+    { id: "prevention-2026", cat: "cardio", org: "ACC/AHA", title: "Primary prevention of cardiovascular disease", date: "2026-12",
+      points: [
+        "Released 10 December 2026. Retires and replaces the 2019 primary prevention guideline, with AAFP and AANP among the partner societies.",
+        "Life-course approach: first ACC/AHA prevention guidance for children and adolescents, plus specific guidance for adults over 75 that weighs frailty, life expectancy and competing risks.",
+        "PREVENT estimates 10- and 30-year risk from age 30. Risk enhancers refine it, and coronary calcium scanning is an option when subclinical disease testing is warranted.",
+        "Take a reproductive, obstetric and sex-specific history from all adults. Preeclampsia, gestational diabetes and preterm delivery count as risk factors; reassess risk at perimenopause and menopause.",
+        "Aspirin for primary prevention is selective, not routine. Menopausal hormone therapy is not recommended solely to prevent heart disease or stroke.",
+        "Lifestyle: at least 150 minutes a week of aerobic activity plus muscle strengthening on 2 or more days; avoid all tobacco and nicotine products; alcohol is not considered heart-healthy.",
+        "Completes the prevention set with the hypertension, dyslipidemia and CKM guidelines. Read the full text for drug thresholds."
+      ],
+      url: "https://newsroom.heart.org/news/updated-accaha-guideline-emphasizes-primary-prevention-of-heart-disease-stroke-across-the-life-course" },
+    { id: "rhtn-2026", cat: "cardio", org: "ACC", title: "Resistant hypertension expert consensus decision pathway", date: "2026-10",
+      points: [
+        "Published 5 October 2026. Puts the 2025 high blood pressure guideline into practice for resistant hypertension; it does not replace it.",
+        "Definition: BP at or above 130/80 despite maximally tolerated doses of 3 complementary classes including a diuretic, or controlled BP that needs 4 or more classes.",
+        "Do not diagnose from office readings alone. Confirm with validated home or 24-hour ambulatory monitoring.",
+        "Before adding drugs: check measurement technique and adherence, and look for interfering substances and secondary causes.",
+        "Gives a stepwise plan covering nonpharmacologic, pharmacologic and device-based options."
+      ],
+      url: "https://www.acc.org/Latest-in-Cardiology/Journal-Scans/2026/10/05/20/22/ACC-Releases-New-Guidance-For-Managing-Resistant-Hypertension" },
+    { id: "pe-2026", cat: "cardio", org: "AHA/ACC", title: "Acute pulmonary embolism in adults", date: "2026-02",
+      points: [
+        "First AHA/ACC guideline on acute PE, covering symptom onset through follow-up.",
+        "Introduces five clinical categories, A to E, to grade severity and guide treatment.",
+        "Many lower-category patients can be treated with an oral anticoagulant without admission. Categories C to E should be hospitalized.",
+        "CT pulmonary angiography is the standard imaging test to diagnose or rule out PE.",
+        "Follow-up: at every visit for at least a year, ask about symptoms or functional limits that suggest chronic thromboembolic pulmonary disease."
+      ],
+      url: "https://professional.heart.org/en/science-news/2026-guideline-for-the-evaluation-and-management-of-acute-pulmonary-embolism" },
     { id: "hfpef-2026", cat: "cardio", org: "ACC", title: "HFpEF expert consensus decision pathway (update)", date: "2026-10",
       points: [
         "Updates the 2023 pathway for heart failure with preserved ejection fraction.",
@@ -61,18 +90,18 @@ window.FNP = {
         "Related 2026 documents: second universal definition of heart failure and the fifth universal definition of MI."
       ],
       url: "https://www.acc.org/latest-in-cardiology/articles/2026/10/01/01/new-in-clinical-guidance" },
-    { id: "periop-2026", cat: "cardio", org: "AHA/ACC", title: "Perioperative cardiovascular management for noncardiac surgery", date: "2026-08",
+    { id: "periop-2026", cat: "cardio", org: "ACC/AHA", title: "Perioperative cardiovascular management for noncardiac surgery (reaffirmed 2026)", date: "2026-09",
       points: [
-        "New 2026 multisociety guideline. Use it for pre-op clearance questions that come to primary care.",
-        "Open the AHA guideline hub for the full text and the top-things-to-know summary."
+        "The joint committee reviewed two years of new evidence and reaffirmed the 2024 guideline as valid and current.",
+        "Recommendations are identical to the 2024 document, so no practice change. Use it for pre-op questions that come to primary care."
       ],
-      url: "https://professional.heart.org/guidelines-statements" },
+      url: "https://www.acc.org/Latest-in-Cardiology/Articles/2026/11/01/01/New-in-Clinical-Guidance-Overall-Diet-Quality" },
     { id: "cv-older", cat: "cardio", org: "AHA/ACC", title: "Heart failure (2022), atrial fibrillation (2023), chronic coronary disease (2023), PAD (2024), acute coronary syndromes (2025)", date: "2025-02",
       points: [
         "These remain the current US guidelines for each condition.",
         "Heart failure: four pillars for HFrEF (ARNI/ACEi/ARB, beta-blocker, MRA, SGLT2 inhibitor); SGLT2 inhibitors also for HFpEF and HFmrEF.",
         "Atrial fibrillation: staged as a continuum; CHA2DS2-VASc guides anticoagulation; DOACs preferred over warfarin for most.",
-        "Watch list: ACC/AHA primary prevention guideline update was scheduled for late 2026; valvular disease and pulmonary hypertension for 2027."
+        "Watch list from ACC: valvular heart disease and pulmonary hypertension in mid-2027, heart failure update in late 2027, chronic coronary disease update in 2028."
       ],
       url: "https://www.acc.org/Guidelines/Guidelines-and-Clinical-Documents-in-Progress" },
 
@@ -558,10 +587,13 @@ window.FNP = {
     { q: "What new boxed warning was added to ferric carboxymaltose (Injectafer) in September 2026?", a: ["Anaphylaxis", "Symptomatic hypophosphatemia", "Iron overload", "QT prolongation"], c: 1, why: "FDA added a boxed warning for symptomatic hypophosphatemia and noted phosphate is rarely checked.", ref: "p-injectafer" },
     { q: "How does orforglipron differ from the oral semaglutide obesity pill?", a: ["It is injected weekly", "It is a small molecule taken without food or water restrictions", "It is a dual GIP/GLP-1 agonist", "It is approved only for type 2 diabetes"], c: 1, why: "Orforglipron is a nonpeptide small-molecule GLP-1 receptor agonist that can be taken with or without food.", ref: "p-orforglipron" },
     { q: "How many diseases does the AAP 2026 childhood immunization schedule cover with routine vaccination?", a: ["11", "14", "18", "21"], c: 2, why: "The AAP schedule keeps routine immunization against 18 diseases and differs from the January 2026 CDC schedule.", ref: "aap-imm-2026" },
+    { q: "What does the December 2026 ACC/AHA primary prevention guideline say about aspirin for adults without known cardiovascular disease?", a: ["Give it to everyone over 50", "Use it selectively, not routinely", "Never use it", "Use it only in women"], c: 1, why: "Aspirin for primary prevention is selective. The guideline also says menopausal hormone therapy should not be used solely to prevent heart disease or stroke.", ref: "prevention-2026" },
+    { q: "Under the 2026 ACC pathway, what should you do before labeling hypertension resistant?", a: ["Add a fourth drug", "Confirm with home or 24-hour ambulatory BP monitoring", "Refer for renal denervation", "Repeat one office reading"], c: 1, why: "Office readings alone are not enough. Confirm out of office, and check technique, adherence, interfering substances and secondary causes.", ref: "rhtn-2026" },
     { q: "In the 2026 CKM guideline, which two tests characterize chronic kidney disease?", a: ["BUN and creatinine", "eGFR and urine albumin-to-creatinine ratio", "Cystatin C and renal ultrasound", "Urinalysis and 24-hour protein"], c: 1, why: "Both eGFR and UACR are recommended to find and stage CKD and to guide kidney-protective therapy.", ref: "ckm-2026" }
   ],
 
   log: [
+    { date: "2026-12-11", text: "Cardiovascular update: added the ACC/AHA primary prevention guideline (10 Dec 2026), the acute pulmonary embolism guideline (Feb 2026) and the ACC resistant hypertension pathway (Oct 2026). Corrected the perioperative entry: it is a 2026 reaffirmation of the 2024 guideline, not a new one." },
     { date: "2026-12-11", text: "Added YouTube teaching videos to 12 office procedures. Cryosurgery and ingrown toenail have none yet; no institutional video was found." },
     { date: "2026-12-11", text: "Site launched. Added GOLD 2027, GINA 2026, ACC/AHA dyslipidemia 2026, CKM 2026, AAP UTI and faltering weight 2026, ACOG menopause 2026, AUA prostate amendment 2026, and 2026 FDA approvals and safety changes. ADA Standards of Care 2027 not yet posted; 2026 edition listed as current." }
   ]
