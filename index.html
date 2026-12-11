@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FNP Link guideline hub</title>
+<meta name="claude:search" content="FNP Link is a primary care guideline hub for nurse practitioners and NP students. It lists current cardiovascular, endocrine, pulmonary, pediatric, women's and men's health guidelines with key points and source links, plus pharmacology updates, office procedures, a quiz and flashcards. A searchable clinical reference with category filters and a reviewed-items tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a clinical reference desk in the FNP brand: white ground, charcoal serif headings, berry accent. Light theme only, to match the logo. */
+:root{color-scheme:light;--bg:#ce9fbc;--surface:#ffffff;--ink:#2a2b2e;--muted:#4a3f45;--line:#dcc6d4;--accent:#8a4c70;--accent-soft:#f3e6ee;--new:#8a4c70;--new-soft:#f3e6ee;--warn:#2a2b2e;--warn-soft:#e4e2e4;--good:#8a4c70;--good-soft:#f3e6ee;--display:"Playfair Display",Georgia,serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;margin-right:auto}
+.brand img{height:64px;width:auto;display:block}
+.search{flex:1 1 260px;max-width:420px}
+.search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-top:1px solid var(--line)}
+.tabs a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+h1{font-weight:800}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#updates"><img src="logo.png" alt="FNP, Family Nurse Practitioner Clinical Resource"></a>
+    <label class="search"><span class="mono" style="position:absolute;left:-9999px">Search</span>
+      <input id="q" type="search" placeholder="Search guidelines, drugs, procedures" autocomplete="off"></label>
+    <span class="mono" id="stamp" style="color:var(--muted)"></span>
+  </div>
+  <nav class="wrap tabs" id="tabs" aria-label="Sections">
+    <a href="#updates">Updates</a><a href="#guidelines">Guidelines</a><a href="#pharmacology">Pharmacology</a><a href="#procedures">Procedures</a><a href="#learn">Learn</a><a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<style>
+main{padding:28px 0 56px}
+.lead{max-width:65ch;color:var(--muted);margin:8px 0 22px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font:700 1.9rem var(--display);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.safety{border-left:4px solid var(--warn)}
+.card h3{font-size:1.08rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--muted)}
+.pill{font:500 .72rem var(--mono);padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.pill.new{background:var(--new-soft);color:var(--new)}
+.pill.org{background:#eeecee;color:var(--ink)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:.95rem}
+.card p{margin:0;font-size:.95rem}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem}
+.foot label{display:flex;gap:6px;align-items:center;color:var(--muted);cursor:pointer}
+.sec{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:1.35rem}
+.sec span{color:var(--muted);font-size:.9rem}
+.feed{background:var(--surface);border:1px solid var(--line);border-radius:10px;list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0}
+.feed .when{color:var(--muted)}
+.feed a{font-weight:600;text-decoration:none}
+.feed small{display:block;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.tile b{display:block}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tile small{color:var(--muted)}
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.rows a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:11px 16px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.rows a:first-child{border-top:0}
+.rows a b{color:var(--accent);font-weight:600}
+.rows a small{color:var(--muted);grid-column:1}
+.rows a span{color:var(--muted);font-size:.85rem;grid-row:1;grid-column:2}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;max-width:720px}
+.quiz h3{font-size:1.2rem;margin-bottom:14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:#f7eff4;border-radius:8px;padding:10px 14px;cursor:pointer}
+.opt.right{border:2px solid var(--good);background:var(--good-soft);font-weight:600}
+.opt.wrong{border-style:dashed;border-color:var(--warn);background:var(--warn-soft);text-decoration:line-through}
+.why{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:#f7eff4;border-radius:0 8px 8px 0}
+.btn{border:0;background:var(--accent);color:var(--surface);border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:12px;cursor:pointer}
+.note{margin-top:40px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:.88rem;max-width:80ch}
+.vid{line-height:1.6}.vid small{color:var(--muted);display:block}
+.empty{color:var(--muted);padding:20px 0}
+@media (max-width:480px){.grid{grid-template-columns:1fr}.feed li{grid-template-columns:1fr}}
+</style>
+<main class="wrap" id="view"><p class="empty">Loading the hub.</p></main>
+
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.FNP,view=document.getElementById('view'),qEl=document.getElementById('q');
+if(!D){view.textContent='The content file did not load. Reload the page.';return;}
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var state={cat:'all',pharm:'all',mode:'quiz',qi:0,score:0,answered:false,fi:0,flip:false};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var reviewed=store.get('fnplink.reviewed',[]);
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs)for(var k in attrs){if(k==='text')n.textContent=attrs[k];else if(k.slice(0,2)==='on')n.addEventListener(k.slice(2),attrs[k]);else if(attrs[k]!==false&&attrs[k]!=null)n.setAttribute(k,attrs[k]);}
+  (kids||[]).forEach(function(c){if(c)n.appendChild(typeof c==='string'?document.createTextNode(c):c);});return n;}
+function fmt(d){var p=d.split('-');return MONTHS[+p[1]-1]+' '+p[0];}
+function monthsAgo(d){var u=D.updated.split('-'),p=d.split('-');return (u[0]-p[0])*12+(u[1]-p[1]);}
+function isNew(d){return monthsAgo(d)<=12;}
+function catName(id){var c=D.categories.filter(function(c){return c.id===id;})[0];return c?c.name:id;}
+function ext(url,label){return el('a',{href:url,target:'_blank',rel:'noopener',text:label||'Open source'});}
+function sec(title,sub){return el('div',{class:'sec'},[el('h2',{text:title}),sub?el('span',{text:sub}):null]);}
+
+function gCard(g){
+  var cb=el('input',{type:'checkbox',id:'rv-'+g.id});cb.checked=reviewed.indexOf(g.id)>=0;
+  cb.addEventListener('change',function(){var i=reviewed.indexOf(g.id);if(cb.checked&&i<0)reviewed.push(g.id);if(!cb.checked&&i>=0)reviewed.splice(i,1);store.set('fnplink.reviewed',reviewed);});
+  return el('article',{class:'card',id:g.id},[
+    el('div',{class:'meta'},[el('span',{class:'pill org',text:g.org}),el('span',{class:'mono',text:fmt(g.date)}),isNew(g.date)?el('span',{class:'pill new',text:'New'}):null]),
+    el('h3',{text:g.title}),
+    el('ul',null,g.points.map(function(p){return el('li',{text:p});})),
+    el('div',{class:'foot'},[ext(g.url),el('label',{for:'rv-'+g.id},[cb,'Reviewed'])])]);
+}
+function pCard(p){
+  return el('article',{class:'card'+(p.kind==='safety'?' safety':''),id:p.id},[
+    el('div',{class:'meta'},[el('span',{class:'pill '+(p.kind==='safety'?'warn':'org'),text:p.kind==='safety'?'Safety':'Approval'}),el('span',{class:'mono',text:fmt(p.date)})]),
+    el('h3',{text:p.name}),el('p',{class:'mono',style:'color:var(--muted)',text:p.cls}),el('p',{text:p.text}),
+    el('div',{class:'foot'},[ext(p.url)])]);
+}
+function prCard(p){
+  return el('article',{class:'card',id:p.id},[
+    el('div',{class:'meta'},[el('span',{class:'pill org',text:p.group})]),
+    el('h3',{text:p.name}),el('ul',null,p.pearls.map(function(t){return el('li',{text:t});})),
+    p.video?el('p',{class:'vid'},[el('span',{class:'pill new',text:'Video'}),' ',ext(p.video.url,p.video.title),el('small',{text:' '+p.video.by+' · YouTube'})]):null,
+    el('div',{class:'foot'},[ext(p.url||D.procedureSources[0].url,p.url?'Open source':'How-to articles (AAFP)')])]);
+}
+function rows(list){return el('div',{class:'rows'},list.map(function(s){return el('a',{href:s.url,target:'_blank',rel:'noopener'},[el('b',{text:s.name}),el('span',{text:s.area||''}),s.note?el('small',{text:s.note}):null]);}));}
+function chips(items,cur,onpick){return el('div',{class:'chips'},items.map(function(c){return el('button',{class:'chip',type:'button','aria-pressed':String(cur===c.id),text:c.name,onclick:function(){onpick(c.id);}});}));}
+function note(){return el('p',{class:'note',text:'For education and quick reference by clinicians and students. Key points are short summaries, so read the linked source before applying one to a patient. Each guideline belongs to the organization that issued it. Content last checked '+D.updated+'.'});}
+
+function updates(){
+  var fresh=D.guidelines.filter(function(g){return isNew(g.date);});
+  var items=fresh.map(function(g){return {d:g.date,t:g.title,s:g.org+' · '+catName(g.cat),id:g.id,tab:'guidelines',cat:g.cat};})
+    .concat(D.pharm.filter(function(p){return isNew(p.date);}).map(function(p){return {d:p.date,t:p.name,s:(p.kind==='safety'?'Safety change':'FDA approval')+' · '+p.cls,id:p.id,tab:'pharmacology'};}))
+    .sort(function(a,b){return a.d<b.d?1:-1;});
+  view.append(el('h1',{text:'What changed in primary care'}),
+    el('p',{class:'lead',text:'Current guidelines, drug approvals and safety changes in one place, each with key points and a link to the source. Checked weekly.'}),
+    el('div',{class:'stats'},[
+      el('div',{class:'stat'},[el('b',{text:String(D.guidelines.length)}),el('span',{text:'guidelines tracked'})]),
+      el('div',{class:'stat'},[el('b',{text:String(fresh.length)}),el('span',{text:'new or amended in 12 months'})]),
+      el('div',{class:'stat'},[el('b',{text:String(D.pharm.length)}),el('span',{text:'pharmacology updates'})]),
+      el('div',{class:'stat'},[el('b',{text:String(reviewed.length)}),el('span',{text:'items you have reviewed'})])]),
+    sec('Latest updates','Newest first'),
+    el('ul',{class:'feed'},items.slice(0,24).map(function(i){return el('li',null,[el('span',{class:'mono when',text:fmt(i.d)}),el('div',null,[el('a',{href:'#'+i.tab,text:i.t,onclick:function(){if(i.cat)state.cat=i.cat;jump=i.id;}}),el('small',{text:i.s})])]);})),
+    sec('Browse by area'),
+    el('div',{class:'tiles'},D.categories.map(function(c){var all=D.guidelines.filter(function(g){return g.cat===c.id;}),done=all.filter(function(g){return reviewed.indexOf(g.id)>=0;}).length;
+      return el('button',{class:'tile',type:'button',onclick:function(){state.cat=c.id;location.hash='guidelines';}},[el('b',{text:c.name}),el('small',{text:all.length+' guidelines · '+done+' reviewed'}),el('div',{class:'bar'},[el('i',{style:'width:'+(all.length?Math.round(done/all.length*100):0)+'%'})])]);})),
+    note());
+}
+function guidelines(){
+  var list=D.guidelines.filter(function(g){return state.cat==='all'||(state.cat==='new'?isNew(g.date):g.cat===state.cat);}).sort(function(a,b){return a.date<b.date?1:-1;});
+  view.append(el('h1',{text:'Guidelines'}),el('p',{class:'lead',text:'Pick an area. Each card gives the issuing body, the date, the points that change practice and the source. Tick Reviewed to track your reading.'}),
+    chips([{id:'all',name:'All'},{id:'new',name:'New in 12 months'}].concat(D.categories),state.cat,function(id){state.cat=id;render();}),
+    list.length?el('div',{class:'grid'},list.map(gCard)):el('p',{class:'empty',text:'Nothing in this area yet.'}),note());
+}
+function pharmacology(){
+  var list=D.pharm.filter(function(p){return state.pharm==='all'||p.kind===state.pharm;}).sort(function(a,b){return a.date<b.date?1:-1;});
+  view.append(el('h1',{text:'Pharmacology updates'}),el('p',{class:'lead',text:'New approvals, new indications and safety label changes that matter in primary care. Check the current label before prescribing.'}),
+    chips([{id:'all',name:'All'},{id:'approval',name:'Approvals'},{id:'safety',name:'Safety and labels'}],state.pharm,function(id){state.pharm=id;render();}),
+    el('div',{class:'grid'},list.map(pCard)),sec('Where to check drug news'),rows(D.pharmSources),note());
+}
+function procedures(){
+  var groups=[];D.procedures.forEach(function(p){if(groups.indexOf(p.group)<0)groups.push(p.group);});
+  view.append(el('h1',{text:'Office procedures'}),el('p',{class:'lead',text:'Practice pearls and recent changes for common office procedures. Train and get checked off under your state scope of practice before performing any of them.'}));
+  groups.forEach(function(g){view.append(sec(g),el('div',{class:'grid'},D.procedures.filter(function(p){return p.group===g;}).map(prCard)));});
+  view.append(sec('Technique references and training'),rows(D.procedureSources),note());
+}
+function findRef(id){return D.guidelines.concat(D.pharm).filter(function(x){return x.id===id;})[0];}
+function learn(){
+  view.append(el('h1',{text:'Learn'}),el('p',{class:'lead',text:'Test yourself on this year’s changes. Every question comes from an item on this site, so you can open the source right after you answer.'}),
+    chips([{id:'quiz',name:'Quiz'},{id:'cards',name:'Flashcards'}],state.mode,function(id){state.mode=id;render();}));
+  var Q=D.quiz;
+  if(state.mode==='quiz'){
+    if(state.qi>=Q.length){var best=Math.max(store.get('fnplink.best',0),state.score);store.set('fnplink.best',best);
+      view.append(el('div',{class:'quiz'},[el('h3',{text:'You scored '+state.score+' of '+Q.length}),el('p',{text:'Best so far: '+best+' of '+Q.length+'.'}),el('button',{class:'btn',type:'button',text:'Start again',onclick:function(){state.qi=0;state.score=0;state.answered=false;render();}})]));}
+    else{var q=Q[state.qi],why=el('div'),box;
+      var opts=q.a.map(function(t,i){return el('button',{class:'opt',type:'button',text:t,onclick:function(){if(state.answered)return;state.answered=true;if(i===q.c)state.score++;
+        [].forEach.call(box.querySelectorAll('.opt'),function(b,j){if(j===q.c)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+        var r=findRef(q.ref);why.append(el('p',{class:'why'},[(i===q.c?'Correct. ':'Not quite. ')+q.why+' ',r?ext(r.url,'Open the source'):null]),
+          el('p',null,[el('button',{class:'btn',type:'button',text:state.qi+1<Q.length?'Next question':'See score',onclick:function(){state.qi++;state.answered=false;render();}})]));}});});
+      box=el('div',{class:'quiz'},[el('p',{class:'mono',style:'color:var(--muted);margin:0 0 8px',text:'Question '+(state.qi+1)+' of '+Q.length+' · score '+state.score}),el('h3',{text:q.q}),el('div',{class:'opts'},opts),why]);
+      view.append(box);}
+  }else{var c=Q[state.fi%Q.length];
+    view.append(el('div',{class:'quiz flash',tabindex:'0',role:'button','aria-label':'Flip card',onclick:function(){state.flip=!state.flip;render();},onkeydown:function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();state.flip=!state.flip;render();}}},[
+      el('p',{class:'mono',style:'color:var(--muted);margin:0',text:'Card '+(state.fi%Q.length+1)+' of '+Q.length+(state.flip?' · answer':' · select to flip')}),
+      el('h3',{text:state.flip?c.a[c.c]:c.q}),state.flip?el('p',{style:'margin:0',text:c.why}):null]),
+      el('p',null,[el('button',{class:'btn ghost',type:'button',text:'Previous',onclick:function(){state.fi=(state.fi+Q.length-1)%Q.length;state.flip=false;render();}}),' ',el('button',{class:'btn',type:'button',text:'Next card',onclick:function(){state.fi++;state.flip=false;render();}})]));}
+  view.append(sec('Your reading progress',reviewed.length+' of '+D.guidelines.length+' guidelines reviewed'),
+    el('div',{class:'tiles'},D.categories.map(function(c){var all=D.guidelines.filter(function(g){return g.cat===c.id;}),done=all.filter(function(g){return reviewed.indexOf(g.id)>=0;}).length;
+      return el('button',{class:'tile',type:'button',onclick:function(){state.cat=c.id;location.hash='guidelines';}},[el('b',{text:c.name}),el('small',{text:done+' of '+all.length+' reviewed'}),el('div',{class:'bar'},[el('i',{style:'width:'+(all.length?Math.round(done/all.length*100):0)+'%'})])]);})),note());
+}
+function sources(){
+  view.append(el('h1',{text:'Guideline sources'}),el('p',{class:'lead',text:'The official pages for each issuing body. Bookmark the ones you use most.'}),rows(D.sources),note());
+}
+function search(q){
+  var t=q.toLowerCase(),hit=function(s){return s.toLowerCase().indexOf(t)>=0;};
+  var g=D.guidelines.filter(function(x){return hit(x.title+' '+x.org+' '+x.points.join(' ')+' '+catName(x.cat));}),
+      p=D.pharm.filter(function(x){return hit(x.name+' '+x.cls+' '+x.text);}),
+      r=D.procedures.filter(function(x){return hit(x.name+' '+x.group+' '+x.pearls.join(' '));});
+  view.append(el('h1',{text:'Results for “'+q+'”'}),el('p',{class:'lead',text:(g.length+p.length+r.length)+' matches. Clear the search box to go back.'}));
+  if(g.length)view.append(sec('Guidelines'),el('div',{class:'grid'},g.map(gCard)));
+  if(p.length)view.append(sec('Pharmacology'),el('div',{class:'grid'},p.map(pCard)));
+  if(r.length)view.append(sec('Procedures'),el('div',{class:'grid'},r.map(prCard)));
+  if(!g.length&&!p.length&&!r.length)view.append(el('p',{class:'empty',text:'No matches. Try a condition, a drug name or an organization such as GINA or AAP.'}));
+}
+var VIEWS={updates:updates,guidelines:guidelines,pharmacology:pharmacology,procedures:procedures,learn:learn,sources:sources},jump=null;
+function render(){
+  var name=(location.hash||'#updates').slice(1);if(!VIEWS[name])name='updates';
+  view.textContent='';
+  [].forEach.call(document.querySelectorAll('#tabs a'),function(a){if(a.getAttribute('href')==='#'+name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  var q=qEl.value.trim();if(q.length>1)search(q);else VIEWS[name]();
+  if(jump){var n=document.getElementById(jump);jump=null;if(n)n.scrollIntoView({block:'center'});}
+}
+document.getElementById('stamp').textContent='Checked '+D.updated;
+window.addEventListener('hashchange',function(){qEl.value='';window.scrollTo(0,0);render();});
+qEl.addEventListener('input',render);
+render();
+})();
+</script>
+</body>
+</html>
